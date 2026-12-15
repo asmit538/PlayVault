@@ -1,0 +1,14 @@
+.login { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.login-side { background: var(--color-primary); padding: 48px; display: flex; flex-direction: column; justify-content: flex-end; border-right: 8px solid var(--color-gold); }
+.login-side h1 { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); line-height: 1; color: #fff; }
+.login-side p { color: rgba(255, 255, 255, 0.85); font-size: 1.2rem; max-width: 28ch; }
+.login-form { align-self: center; justify-self: center; width: min(360px, 100%); padding: 32px 20px; display: grid; gap: 14px; }
+.login-form label { display: grid; gap: 4px; font-weight: 600; }
+.login-submit { background: var(--color-primary); color: #fff; padding: 11px; border-radius: 3px; font-weight: 700; }
+.login-switch { text-decoration: underline; color: var(--color-primary); }
+.login-error { color: var(--color-danger); }
+.login button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .login-side { padding: 32px 20px; border-right: 0; border-bottom: 6px solid var(--color-gold); }
+}

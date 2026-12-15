@@ -1,0 +1,116 @@
+/* Flat "fixture board" look. Loaded last so it overrides the older styles. */
+:root {
+  --font-sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --bg-app: #f3f4f1; --bg-main: #f3f4f1;
+  --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px; --radius-xl: 4px; --radius-full: 4px;
+  --shadow-sm: none; --shadow-card: none; --shadow-card-hover: none; --shadow-accent: none;
+}
+.card, .topbar-create-btn, .sidebar-quick-btn { box-shadow: none; }
+.topbar-create-btn:hover, .sidebar-quick-btn:hover { transform: none; box-shadow: none; }
+.sidebar-nav-item { opacity: 1; animation: none; }
+.sidebar-logo-icon, .sidebar-user-avatar, .topbar-avatar { background: var(--color-gold); color: var(--color-primary-dark); box-shadow: none; }
+.sidebar-user-avatar, .topbar-avatar { border-radius: 50%; }
+.sidebar-pill--live, .topbar-semester-badge .badge-dot { animation: none; }
+.sidebar-nav-label, .sidebar-subtitle, .topbar-breadcrumb-root, th { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+
+.hp-today { border-bottom: 3px solid var(--color-primary); padding-bottom: 16px; }
+.hp-today h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+.hp-today-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hp-today-actions button { padding: 8px 14px; border: 1px solid var(--color-primary); border-radius: 3px; color: var(--color-primary); font-weight: 600; }
+.hp-today-actions button:first-child { background: var(--color-primary); color: #fff; }
+.hp-live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; align-items: start; }
+.hp-counts { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.hp-counts a { display: flex; align-items: baseline; gap: 8px; color: var(--text-secondary); }
+.hp-counts strong { font-family: var(--font-display); font-size: 2.2rem; color: var(--text-primary); }
+
+.pv-route-photo-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 112px;
+  margin: 0 24px 22px;
+  padding: 17px 23px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 168, 67, .26);
+  border-radius: 15px;
+  background-image: linear-gradient(90deg, rgba(7, 20, 12, .91) 0%, rgba(12, 34, 20, .76) 46%, rgba(12, 34, 20, .2) 100%), var(--route-photo);
+  background-position: center, center 42%;
+  background-size: cover;
+  box-shadow: 0 10px 28px rgba(10, 29, 17, .13);
+}
+.pv-route-photo-label { display: flex; align-items: center; gap: 10px; color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.pv-route-photo-label i { width: 4px; height: 4px; border-radius: 50%; background: var(--color-gold-light); }
+.hp-today { background: transparent; }
+.hp-match-weather { padding: 0 3px; color: var(--text-secondary); }
+.hp-match-weather:empty { display: none; }
+.hp-scoreboard {
+  background-image: linear-gradient(90deg, rgba(9, 27, 16, .92), rgba(11, 31, 18, .80)), url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1800&q=85');
+  background-position: center, center 40%;
+  background-size: cover;
+}
+.news-panel--full .news-card { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+.news-panel--full .news-thumb { background-color: #143724; }
+.news-panel--full .news-thumb img { transition: transform .35s ease; }
+.news-panel--full .news-thumb:hover img { transform: scale(1.045); }
+.login-side {
+  background-image: linear-gradient(0deg, rgba(8, 27, 16, .93), rgba(10, 36, 21, .33)), url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=85');
+  background-size: cover;
+  background-position: center;
+}
+
+/* The original PlayVault appearance is the default. Only an explicit Dark
+   selection applies the alternate palette; system/default follows the
+   application's established green, gold and warm-neutral colors. */
+html { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #101713;
+  --bg-main: #101713;
+  --bg-surface: #17221b;
+  --bg-card: #18241c;
+  --bg-card-2: #1d2a21;
+  --bg-elevated: #202d24;
+  --bg-sidebar: #0d1912;
+  --bg-topbar: #141d17;
+  --bg-input: #202c23;
+  --bg-hover: #26352a;
+  --border-card: #2c3a30;
+  --border-light: #29362d;
+  --border-input: #3b4a3e;
+  --border-accent: rgba(212, 168, 67, .48);
+  --text-primary: #eef2ec;
+  --text-secondary: #b6c0b8;
+  --text-tertiary: #8d9b90;
+  --text-on-dark: #f2f5f1;
+  --text-on-dark-muted: rgba(242,245,241,.7);
+  --text-on-dark-subtle: rgba(242,245,241,.48);
+  --color-primary: #71a982;
+  --color-primary-dark: #193323;
+  --color-primary-light: #91c39d;
+  --color-primary-hover: #80b78e;
+  --accent: #71a982;
+  --accent-dark: #193323;
+  --accent-muted: rgba(113,169,130,.15);
+  --accent-glow: rgba(113,169,130,.2);
+  --color-gold-bg: rgba(200,151,46,.15);
+  --color-info-bg: rgba(41,128,185,.15);
+  --color-success-bg: rgba(45,138,78,.16);
+  --color-danger-bg: rgba(192,57,43,.16);
+  --color-warning-bg: rgba(230,126,34,.15);
+  --shadow-card: 0 4px 18px rgba(0,0,0,.16);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,.24);
+}
+
+html[data-theme="dark"] body { background: var(--bg-main); color: var(--text-primary); }
+html[data-theme="dark"] .app-main, html[data-theme="dark"] .app-content { background-color: var(--bg-main); color: var(--text-primary); }
+html[data-theme="dark"] .topbar, html[data-theme="dark"] .topbar-quick-dropdown { background-color: var(--bg-topbar); color: var(--text-primary); border-color: var(--border-card); }
+html[data-theme="dark"] .topbar-search input { color: var(--text-primary); background: var(--bg-input); border-color: var(--border-card); }
+html[data-theme="dark"] .app-content .card, html[data-theme="dark"] .app-content [class*="-card"], html[data-theme="dark"] .app-content .live-box { background-color: var(--bg-card); color: var(--text-primary); border-color: var(--border-card); }
+html[data-theme="dark"] .app-content input:not([type="checkbox"]), html[data-theme="dark"] .app-content textarea, html[data-theme="dark"] .app-content select { color: var(--text-primary); background-color: var(--bg-input); border-color: var(--border-input); }
+html[data-theme="dark"] .app-content th { color: var(--text-secondary); background: var(--bg-input); border-color: var(--border-card); }
+html[data-theme="dark"] .app-content tr:hover td { background: var(--bg-hover); }
+
+@media (max-width: 650px) {
+  .pv-route-photo-band { min-height: 86px; margin: 0 14px 16px; padding: 14px 17px; border-radius: 11px; }
+}
